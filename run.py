@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 import argparse
 import os
 import torch
@@ -151,6 +152,21 @@ if __name__ == '__main__':
     parser.add_argument('--alpha', type=float, default=0.1, help='KNN for Graph Construction')
     parser.add_argument('--top_p', type=float, default=0.5, help='Dynamic Routing in MoE')
     parser.add_argument('--pos', type=int, choices=[0, 1], default=1, help='Positional Embedding. Set pos to 0 or 1')
+
+
+    # DRAVP 专用参数
+    parser.add_argument('--top_k_ratio', type=float, default=0.7,
+                        help='DRAVP: fraction of variates to keep')
+    parser.add_argument('--disable_drsm', action='store_true',
+                        help='DRAVP ablation: use random scores instead of DRSM')
+    parser.add_argument('--disable_prm', action='store_true',
+                        help='DRAVP ablation: disable PRM restoration')
+
+    # VarDrop 专用参数
+    parser.add_argument('--vardrop_k',  type=int, default=3,
+                        help='VarDrop k-DFH: number of dominant frequencies for hashing')
+    parser.add_argument('--vardrop_gs', type=int, default=1,
+                        help='VarDrop k-DFH: max variates to keep per group (group size)')
 
     args = parser.parse_args()
     if torch.cuda.is_available() and args.use_gpu:

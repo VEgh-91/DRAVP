@@ -1,0 +1,18 @@
+Efficiency Comparison — Training Speed (ms/iter)
+Dataset: ETTh1,  Pred Len: 96,  Batch: 16,  GPU: RTX 3060
+==============================================================
+Model              Speed (ms/iter)      Relative    
+--------------------------------------------------------------
+iTransformer       34.5 ms               baseline    
+PatchTST           31.4 ms               1.10x faster
+DLinear            6.4 ms               5.39x faster
+DRAVP              33.4 ms               1.03x faster
+==============================================================
+
+Average speed across all pred_len (ETTh1):
+Model              96         192        336        720       
+--------------------------------------------------
+iTransformer      34ms      31ms      32ms      36ms      
+PatchTST          31ms      28ms      36ms      39ms      
+DLinear           6ms       6ms       8ms       9ms       
+DRAVP             33ms      32ms      36ms      42ms      
